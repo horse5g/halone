@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(halone_viture LANGUAGES CXX)
+add_library(halone_viture SHARED viture.cpp)
+target_include_directories(halone_viture PRIVATE "${VITURE_ROOT}/include")
+target_link_directories(halone_viture PRIVATE "${VITURE_ROOT}/android/${ANDROID_ABI}")
+target_link_libraries(halone_viture PRIVATE glasses)
+target_link_options(halone_viture PRIVATE "-Wl,-z,max-page-size=16384")

@@ -8,4 +8,7 @@
     <usb-device vendor-id="13080" product-id="1080" />
     <!-- RayNeo GT and GT Max: 0x3941:0xAF50 -->
     <usb-device vendor-id="14657" product-id="44880" />
+    <!-- VITURE Luma Ultra: 35ca:1101, 35ca:1104 -->
+    <usb-device vendor-id="13770" product-id="4353" />
+    <usb-device vendor-id="13770" product-id="4356" />
 </resources>

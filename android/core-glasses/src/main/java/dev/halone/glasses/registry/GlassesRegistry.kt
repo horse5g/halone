@@ -40,10 +40,12 @@ class GlassesRegistry(private val drivers: List<GlassesDriver>) {
          * The supported-hardware list. Add a driver here to enable it.
          */
         fun default(): GlassesRegistry = GlassesRegistry(
-            listOf(
+            listOfNotNull(
                 dev.halone.glasses.drivers.xreal.XrealDriver(),
                 dev.halone.glasses.drivers.xrealone.XrealOneDriver(),
                 dev.halone.glasses.drivers.rayneo.RayneoDriver(),
+                if (dev.halone.glasses.BuildConfig.VITURE)
+                    dev.halone.glasses.drivers.viture.VitureDriver() else null,
             )
         )
     }

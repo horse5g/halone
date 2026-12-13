@@ -2,7 +2,7 @@
 
 - [x] Baseline glasses tests and web build
 - [x] Native USB transport and permission tests
-- [ ] Optional SDK and driver, orientation tests
+- [x] Optional SDK and driver, orientation tests (simulated Carina)
 - [ ] Display control, pairing and fallback tests
 - [ ] Device controls and diagnostics
 - [ ] Positional tracking, recenter and recovery tests

@@ -3,7 +3,28 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+val vitureSdk = providers.gradleProperty("vitureSdk").orNull?.let { rootProject.file(it) }
+
 android {
+    buildFeatures.buildConfig = true
+    defaultConfig.buildConfigField("boolean", "VITURE", (vitureSdk != null).toString())
+    if (vitureSdk != null) {
+        require(vitureSdk.resolve("android/arm64-v8a/libglasses.so").isFile &&
+            vitureSdk.resolve("include/viture_glasses_provider.h").isFile) {
+            "Set -PvitureSdk to the extracted VITURE Android SDK root"
+        }
+        ndkVersion = "27.1.12297006"
+        externalNativeBuild.cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+        defaultConfig.externalNativeBuild.cmake {
+            abiFilters += "arm64-v8a"
+            arguments += "-DVITURE_ROOT=" + vitureSdk.invariantSeparatorsPath
+        }
+        sourceSets["main"].jniLibs.srcDir(vitureSdk.resolve("android"))
+    }
+
     namespace = "dev.halone.glasses"
     compileSdk = 37
     compileSdkMinor = 2
