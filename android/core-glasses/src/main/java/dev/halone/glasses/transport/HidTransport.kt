@@ -31,6 +31,9 @@ interface HidTransport : Closeable {
  * canned buffers under test.
  */
 interface HidTransportProvider {
+    /** Borrowed until provider close. Drivers must release native sessions first. */
+    fun usbFileDescriptor(): Int? = null
+
     /** @param interfaceId the USB `bInterfaceNumber`, not an enumeration index. */
     fun open(interfaceId: Int): Result<HidTransport>
 

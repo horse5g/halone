@@ -71,6 +71,8 @@ class UsbHidTransportProvider(
     private val connection: UsbDeviceConnection,
 ) : HidTransportProvider, AutoCloseable {
 
+    override fun usbFileDescriptor(): Int? = connection.fileDescriptor.takeIf { it >= 0 }
+
     private val opened = mutableListOf<UsbHidTransport>()
 
     override fun open(interfaceId: Int): Result<HidTransport> {

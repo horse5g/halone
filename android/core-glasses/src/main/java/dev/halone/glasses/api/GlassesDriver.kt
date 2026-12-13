@@ -28,8 +28,10 @@ data class TransportRequest(
      * instead, and needs no USB permission at all.
      */
     val network: NetworkRequest? = null,
+    /** Native SDK claims its own interfaces on the permissioned USB connection. */
+    val nativeUsb: Boolean = false,
 ) {
-    val needsUsbPermission: Boolean get() = interfaceIds.isNotEmpty()
+    val needsUsbPermission: Boolean get() = nativeUsb || interfaceIds.isNotEmpty()
 }
 
 /**

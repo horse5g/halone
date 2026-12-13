@@ -9,6 +9,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GlassesRegistryTest {
+    @Test
+    fun `native USB requests permission without claiming a HID interface`() {
+        val request = TransportRequest(nativeUsb = true)
+        assertTrue(request.needsUsbPermission)
+        assertTrue(request.interfaceIds.isEmpty())
+        assertTrue(!TransportRequest().needsUsbPermission)
+        assertTrue(TransportRequest(listOf(0)).needsUsbPermission)
+    }
+
 
     private class FakeDriver(
         override val id: String,

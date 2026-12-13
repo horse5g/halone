@@ -71,8 +71,8 @@ abstract class GlassesDriverContract {
     fun `probe declares at least one transport`() {
         val transports = requireMatch().transports
         assertTrue(
-            "a driver must say which interfaces or ports it needs",
-            transports.interfaceIds.isNotEmpty() || !transports.network?.ports.isNullOrEmpty(),
+            "a driver must say which USB connection or network ports it needs",
+            transports.needsUsbPermission || !transports.network?.ports.isNullOrEmpty(),
         )
     }
 
